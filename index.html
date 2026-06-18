@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Big O Cheat Sheet</title>
+
+<style>
+    :root {
+        --bg: #0f172a;
+        --card: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --accent2: #a78bfa;
+        --border: #1f2937;
+        --good: #22c55e;
+        --warn: #f59e0b;
+        --bad: #ef4444;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 20px;
+    }
+
+    h1, h2, h3 {
+        margin-top: 1.2em;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+        border-left: 4px solid var(--accent);
+        padding-left: 10px;
+        margin-top: 40px;
+    }
+
+    .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 15px 0;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    .tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-right: 6px;
+        background: rgba(56, 189, 248, 0.1);
+        color: var(--accent);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .note {
+        border-left: 4px solid var(--warn);
+        padding: 10px 15px;
+        background: rgba(245, 158, 11, 0.08);
+        margin: 10px 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+    }
+
+    th {
+        background: #0b1220;
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    tr:hover {
+        background: rgba(255,255,255,0.03);
+    }
+
+    .complexity {
+        font-weight: bold;
+        color: var(--accent2);
+    }
+
+    .good { color: var(--good); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+
+    code {
+        background: #0b1220;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Big O Cheat Sheet</h1>
+
+<p>
+Understanding <strong>Big O notation</strong> helps you analyze how algorithms scale as input size grows.
+It describes <em>time complexity</em> and <em>space complexity</em> in the worst-case scenario.
+</p>
+
+<h2>Common Time Complexities</h2>
+
+<div class="grid">
+
+<div class="card">
+    <span class="tag">O(1)</span>
+    <h3>Constant</h3>
+    <p>No loops. Execution time does not depend on input size.</p>
+</div>
+
+<div class="card">
+    <span class="tag">O(log n)</span>
+    <h3>Logarithmic</h3>
+    <p>Divide and conquer algorithms (e.g. binary search).</p>
+</div>
+
+<div class="card">
+    <span class="tag">O(n)</span>
+    <h3>Linear</h3>
+    <p>Single loop over n elements.</p>
+</div>
+
+<div class="card">
+    <span class="tag">O(n log n)</span>
+    <h3>Linearithmic</h3>
+    <p>Efficient sorting algorithms.</p>
+</div>
+
+<div class="card">
+    <span class="tag">O(n²)</span>
+    <h3>Quadratic</h3>
+    <p>Nested loops over the same dataset.</p>
+</div>
+
+<div class="card">
+    <span class="tag">O(2ⁿ)</span>
+    <h3>Exponential</h3>
+    <p>Recursive solutions exploring all subsets.</p>
+</div>
+
+<div class="card">
+    <span class="tag">O(n!)</span>
+    <h3>Factorial</h3>
+    <p>Permutation-based brute force algorithms.</p>
+</div>
+
+</div>
+
+<h2>Quick Rules</h2>
+
+<div class="card">
+<ul>
+    <li><strong>Always consider worst case</strong></li>
+    <li>Drop constants → <code>O(2n) → O(n)</code></li>
+    <li>Different inputs → <code>O(a + b)</code></li>
+    <li>Nested loops → <code>O(a × b)</code></li>
+    <li>Drop non-dominant terms → <code>O(n² + n) → O(n²)</code></li>
+</ul>
+</div>
+
+<h2>What Affects Complexity?</h2>
+
+<div class="card">
+<p>Operations that contribute to time complexity:</p>
+<ul>
+    <li>Arithmetic operations (<code>+ - * /</code>)</li>
+    <li>Comparisons (<code>< > ===</code>)</li>
+    <li>Loops (<code>for</code>, <code>while</code>)</li>
+    <li>Function calls</li>
+    <li>Sorting algorithms</li>
+</ul>
+</div>
+
+<h2>Sorting Algorithms</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Algorithm</th>
+    <th>Best Case</th>
+    <th>Worst Case</th>
+    <th>Space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>Insertion Sort</td>
+    <td class="good">O(n)</td>
+    <td class="bad">O(n²)</td>
+    <td>O(1)</td>
+</tr>
+<tr>
+    <td>Selection Sort</td>
+    <td class="warn">O(n²)</td>
+    <td class="warn">O(n²)</td>
+    <td>O(1)</td>
+</tr>
+<tr>
+    <td>Bubble Sort</td>
+    <td class="good">O(n)</td>
+    <td class="bad">O(n²)</td>
+    <td>O(1)</td>
+</tr>
+<tr>
+    <td>Mergesort</td>
+    <td class="good">O(n log n)</td>
+    <td class="good">O(n log n)</td>
+    <td>O(n)</td>
+</tr>
+<tr>
+    <td>Quicksort</td>
+    <td class="good">O(n log n)</td>
+    <td class="bad">O(n²)</td>
+    <td>O(log n)</td>
+</tr>
+<tr>
+    <td>Heapsort</td>
+    <td class="good">O(n log n)</td>
+    <td class="good">O(n log n)</td>
+    <td>O(1)</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Data Structures Complexity</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Structure</th>
+    <th>Access</th>
+    <th>Search</th>
+    <th>Insert</th>
+    <th>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+    <td>Array</td>
+    <td class="good">O(1)</td>
+    <td>O(n)</td>
+    <td>O(n)</td>
+    <td>O(n)</td>
+</tr>
+<tr>
+    <td>Stack</td>
+    <td>O(n)</td>
+    <td>O(n)</td>
+    <td class="good">O(1)</td>
+    <td class="good">O(1)</td>
+</tr>
+<tr>
+    <td>Queue</td>
+    <td>O(n)</td>
+    <td>O(n)</td>
+    <td class="good">O(1)</td>
+    <td class="good">O(1)</td>
+</tr>
+<tr>
+    <td>Linked List</td>
+    <td>O(n)</td>
+    <td>O(n)</td>
+    <td class="good">O(1)</td>
+    <td class="good">O(1)</td>
+</tr>
+<tr>
+    <td>Hash Table</td>
+    <td>-</td>
+    <td class="good">O(1) avg</td>
+    <td class="good">O(1) avg</td>
+    <td class="good">O(1) avg</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Space Complexity</h2>
+
+<div class="card">
+<ul>
+    <li>Variables</li>
+    <li>Data structures</li>
+    <li>Function call stack</li>
+    <li>Allocations</li>
+</ul>
+</div>
+
+<div class="note">
+<strong>Note:</strong> Iterating through half a collection is still <strong>O(n)</strong>.
+</div>
+
+</div>
+
+</body>
+</html>
